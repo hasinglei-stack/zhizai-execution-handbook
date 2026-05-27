@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智在未来 · 员工执行手册</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d1b2a;
+  --gold: #e8a020;
+  --gold-l: #f5c842;
+  --gold-pale: #fdf0d5;
+  --teal: #0d7377;
+  --teal-l: #14bdbd;
+  --red: #c0392b;
+  --green: #1e7a4a;
+  --cream: #f8f4ed;
+  --warm: #ede7db;
+  --border: #ddd4c0;
+  --body: #2c2416;
+  --muted: #8a7d68;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  padding: 48px 24px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:-80px; right:-80px;
+  width:280px; height:280px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(232,160,32,.12) 0%, transparent 70%);
+}
+.hero::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--teal-l) 100%);
+}
+.hero-label {
+  font-size: 10px; letter-spacing: 4px; font-weight: 700;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+  opacity: 0; animation: fadeUp .5s .1s forwards;
+}
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 32px; font-weight: 900; color: var(--white);
+  line-height: 1.2; margin-bottom: 6px;
+  opacity: 0; animation: fadeUp .5s .2s forwards;
+}
+.hero-title span { color: var(--gold-l); }
+.hero-sub {
+  font-size: 13px; color: rgba(255,255,255,.5);
+  opacity: 0; animation: fadeUp .5s .3s forwards;
+  margin-bottom: 24px;
+}
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+  opacity: 0; animation: fadeUp .5s .4s forwards;
+}
+.stat {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px; padding: 14px 10px; text-align:center;
+}
+.stat-n { font-family:'Noto Serif SC',serif; font-size:24px; font-weight:900; color:var(--gold-l); line-height:1; }
+.stat-l { font-size:10px; color:rgba(255,255,255,.45); margin-top:4px; letter-spacing:.5px; }
+
+/* ── NAV PILLS ── */
+.nav-wrap {
+  position: sticky; top:0; z-index:100;
+  background: var(--ink);
+  padding: 10px 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 2px solid rgba(232,160,32,.2);
+}
+.nav-wrap::-webkit-scrollbar { display:none; }
+.nav-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px; font-weight: 700;
+  color: rgba(255,255,255,.45);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer; margin-right: 6px;
+  transition: all .2s;
+  letter-spacing: .5px;
+}
+.nav-pill.active { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.nav-pill:hover:not(.active) { color: var(--gold-l); border-color: rgba(232,160,32,.3); }
+
+/* ── CONTENT ── */
+.content { padding: 0 0 80px; }
+
+.section { display:none; animation: fadeUp .3s ease; }
+.section.active { display:block; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── SECTION INTRO ── */
+.sec-intro {
+  background: var(--white);
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-eyebrow {
+  font-size: 10px; letter-spacing: 3px; font-weight:700;
+  color: var(--gold); text-transform:uppercase; margin-bottom:6px;
+}
+.sec-title {
+  font-family:'Noto Serif SC',serif;
+  font-size:22px; font-weight:700; color:var(--ink); line-height:1.3;
+}
+.sec-desc { font-size:13px; color:var(--muted); margin-top:4px; }
+
+/* ── CARDS ── */
+.cards { padding: 16px; display:flex; flex-direction:column; gap:12px; }
+
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.card-top {
+  display:flex; align-items:center; gap:12px;
+  padding: 16px 16px 12px;
+}
+.card-ico {
+  width:40px; height:40px; flex-shrink:0;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+}
+.card-ico.gold { background:var(--gold-pale); }
+.card-ico.teal { background:#e3f5f2; }
+.card-ico.red  { background:#fdecea; }
+.card-ico.green{ background:#e8f5ef; }
+.card-meta { flex:1; }
+.card-title { font-size:15px; font-weight:700; color:var(--ink); }
+.card-sub { font-size:11px; color:var(--muted); margin-top:1px; }
+.card-body { padding: 0 16px 16px; }
+
+/* ── NUMBER BADGE ── */
+.n-badge {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:26px; height:26px; border-radius:50%;
+  font-size:12px; font-weight:700; flex-shrink:0;
+  margin-top:1px;
+}
+.n-badge.gold { background:var(--gold); color:var(--ink); }
+.n-badge.teal { background:var(--teal); color:#fff; }
+.n-badge.ink  { background:var(--ink); color:var(--gold-l); }
+
+/* ── LIST ITEMS ── */
+.list-item {
+  display:flex; gap:10px; align-items:flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--warm);
+}
+.list-item:last-child { border-bottom:none; padding-bottom:0; }
+.list-text { flex:1; font-size:13.5px; color:var(--body); line-height:1.6; }
+.list-text strong { color:var(--ink); font-weight:700; }
+
+/* ── DARK BLOCK ── */
+.dark-block {
+  background:var(--ink);
+  border-radius:10px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.dark-block .label { font-size:10px; letter-spacing:3px; color:var(--gold); font-weight:700; margin-bottom:6px; text-transform:uppercase; }
+.dark-block .text { font-size:13px; color:rgba(255,255,255,.7); line-height:1.8; }
+.dark-block .text em { color:var(--gold-l); font-style:normal; font-weight:700; }
+
+/* ── SCRIPT BLOCK ── */
+.script {
+  background:var(--gold-pale);
+  border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  padding:14px 16px;
+  margin:10px 0;
+  font-size:13px; color:var(--body); line-height:1.9;
+  font-style:italic;
+  position:relative;
+}
+.script-label {
+  font-size:10px; letter-spacing:2px; font-weight:700;
+  color:var(--gold); text-transform:uppercase;
+  font-style:normal; display:block; margin-bottom:4px;
+}
+
+/* ── METRIC CARDS ── */
+.metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+.metric {
+  background:var(--ink);
+  border-radius:10px; padding:14px 10px; text-align:center;
+}
+.metric-n { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:900; color:var(--gold-l); line-height:1; }
+.metric-u { font-size:11px; color:var(--gold); font-weight:700; }
+.metric-l { font-size:10px; color:rgba(255,255,255,.4); margin-top:4px; }
+
+/* ── ALERT ── */
+.alert {
+  display:flex; gap:10px; align-items:flex-start;
+  border-radius:8px; padding:12px 14px; margin:10px 0;
+}
+.alert.warn { background:#fdf6e3; border:1px solid rgba(232,160,32,.3); }
+.alert.danger { background:#fdecea; border:1px solid rgba(192,57,43,.2); }
+.alert.success { background:#e8f5ef; border:1px solid rgba(30,122,74,.2); }
+.alert.info { background:#e3f5f2; border:1px solid rgba(13,115,119,.2); }
+.alert-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+.alert-text { font-size:12.5px; line-height:1.7; }
+.alert.warn .alert-text { color:#7a5c10; }
+.alert.danger .alert-text { color:#922b21; }
+.alert.success .alert-text { color:#145a32; }
+.alert.info .alert-text { color:#0a5458; }
+
+/* ── TAG ── */
+.tag {
+  display:inline-block; padding:2px 9px;
+  border-radius:9px; font-size:11px; font-weight:700;
+  margin:2px 3px 2px 0;
+}
+.t-gold { background:var(--gold-pale); color:#9a6500; border:1px solid rgba(232,160,32,.3); }
+.t-teal { background:#e3f5f2; color:var(--teal); border:1px solid rgba(13,115,119,.2); }
+.t-red  { background:#fdecea; color:var(--red); border:1px solid rgba(192,57,43,.2); }
+.t-gray { background:var(--warm); color:var(--muted); border:1px solid var(--border); }
+
+/* ── DIVIDER ── */
+.div {
+  display:flex; align-items:center; gap:10px;
+  margin:16px 0; font-size:11px; color:var(--muted); letter-spacing:1px;
+}
+.div::before,.div::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── CHECKLIST ── */
+.checklist { list-style:none; }
+.checklist li {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 0; border-bottom:1px solid var(--warm);
+  font-size:13.5px;
+}
+.checklist li:last-child { border-bottom:none; }
+.check-box {
+  width:20px; height:20px; flex-shrink:0;
+  border:2px solid var(--border); border-radius:5px;
+  margin-top:2px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .15s;
+}
+.check-box.checked { background:var(--green); border-color:var(--green); }
+.check-box.checked::after { content:'✓'; font-size:12px; color:#fff; font-weight:900; }
+.checklist li.done .check-text { text-decoration:line-through; color:var(--muted); }
+
+/* ── FLOW ── */
+.flow { display:flex; flex-direction:column; gap:0; margin:10px 0; }
+.flow-item { display:flex; gap:12px; align-items:flex-start; }
+.flow-left { display:flex; flex-direction:column; align-items:center; }
+.flow-dot {
+  width:28px; height:28px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:#fff;
+}
+.flow-line { width:2px; flex:1; min-height:20px; background:var(--border); margin:4px 0; }
+.flow-content { flex:1; padding-bottom:16px; }
+.flow-title { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:3px; }
+.flow-desc { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ── TABLE ── */
+.tbl { width:100%; border-collapse:collapse; font-size:12px; margin:10px 0; border-radius:8px; overflow:hidden; }
+.tbl th { background:var(--ink); color:var(--gold-l); padding:10px 12px; text-align:left; font-size:11px; letter-spacing:.5px; }
+.tbl td { padding:10px 12px; border-bottom:1px solid var(--warm); }
+.tbl tr:last-child td { border-bottom:none; }
+.tbl tr:nth-child(even) td { background:var(--gold-pale); }
+.tbl .ok { color:var(--green); font-weight:700; }
+.tbl .no { color:var(--muted); }
+
+/* ── WEEK TEMPLATE ── */
+.field-label { font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.5px; margin-bottom:4px; text-transform:uppercase; }
+.field-input {
+  width:100%; background:var(--warm); border:1px solid var(--border);
+  border-radius:8px; padding:10px 12px;
+  font-size:13px; font-family:inherit; color:var(--body);
+  resize:vertical; min-height:40px;
+  transition:border .15s;
+}
+.field-input:focus { outline:none; border-color:var(--gold); background:var(--white); }
+.field-wrap { margin-bottom:14px; }
+
+/* ── BOTTOM CTA ── */
+.bottom-cta {
+  position:fixed; bottom:0; left:0; right:0;
+  background:var(--ink);
+  padding:12px 20px;
+  display:flex; gap:10px; align-items:center;
+  border-top:2px solid var(--gold);
+  z-index:99;
+}
+.cta-text { flex:1; font-size:12px; color:rgba(255,255,255,.6); }
+.cta-text strong { color:var(--gold-l); display:block; font-size:13px; }
+.cta-btn {
+  background:var(--gold); border:none; border-radius:20px;
+  padding:10px 20px; font-size:13px; font-weight:700;
+  color:var(--ink); cursor:pointer; font-family:inherit;
+  white-space:nowrap; transition:all .15s;
+}
+.cta-btn:hover { background:var(--gold-l); }
+
+/* ── PROGRESS ── */
+.progress-wrap { margin:16px 0; }
+.progress-label { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px; }
+.progress-bar { height:6px; background:var(--warm); border-radius:3px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--gold),var(--teal-l)); transition:width .5s; }
+
+/* ── RED LINE ── */
+.redline {
+  background:#1a0808;
+  border-radius:10px; padding:14px 16px; margin:8px 0;
+  display:flex; gap:10px; align-items:flex-start;
+  border:1px solid rgba(192,57,43,.3);
+}
+.redline-icon { font-size:16px; flex-shrink:0; }
+.redline-text { font-size:13px; color:#ffcccc; line-height:1.6; }
+
+@media(min-width:600px){
+  .hero { padding:56px 40px 44px; }
+  .hero-title { font-size:40px; }
+  .cards { padding:20px; }
+  .metrics { gap:12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">智在未来 · 员工执行手册</div>
+  <div class="hero-title">全新启程<br><span>自在未来</span></div>
+  <div class="hero-sub">暑期招募项目 · 全程操盘指南 · 2025</div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-n">100</div>
+      <div class="stat-l">目标院校</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">2000</div>
+      <div class="stat-l">目标入职</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">30</div>
+      <div class="stat-l">天完成</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-pill active" onclick="go(0)">📋 每周指标</div>
+  <div class="nav-pill" onclick="go(1)">📅 每日清单</div>
+  <div class="nav-pill" onclick="go(2)">🎯 渠道攻略</div>
+  <div class="nav-pill" onclick="go(3)">💬 话术手册</div>
+  <div class="nav-pill" onclick="go(4)">📝 周计划表</div>
+  <div class="nav-pill" onclick="go(5)">🚫 红线禁区</div>
+</div>
+
+<div class="content">
+
+<!-- ══════ 0: 每周指标 ══════ -->
+<div class="section active" id="s0">
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Weekly KPI</div>
+    <div class="sec-title">本周三条硬指标</div>
+    <div class="sec-desc">记住这三个数字，这是每周底线，不是目标</div>
+  </div>
+  <div class="cards">
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-n">5</div>
+        <div class="metric-u">个/校</div>
+        <div class="metric-l">每校兼职群</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n">70</div>
+        <div class="metric-u">人/周</div>
+        <div class="metric-l">每周进群</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n">3</div>
+        <div class="metric-u">个/周</div>
+        <div class="metric-l">投放渠道</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">5️⃣</div>
+        <div class="card-meta">
+          <div class="card-title">每个学校至少5个兼职群</div>
+          <div class="card-sub">发完要盯手机回复</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="list-item">
+          <div class="n-badge gold">1</div>
+          <div class="list-text">闲鱼/淘宝搜「XX大学兼职群」，先买1-2个测试</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">2</div>
+          <div class="list-text">每个群都发，<strong>不是发一个群就够</strong></div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">3</div>
+          <div class="list-text">发完必须盯着回复，<strong>超过1小时不回等于白发</strong></div>
+        </div>
+        <div class="alert warn">
+          <div class="alert-icon">💡</div>
+          <div class="alert-text">有效果再扩，不要一开始就买很多群。先测，再铺。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">👥</div>
+        <div class="card-meta">
+          <div class="card-title">每周进群70人</div>
+          <div class="card-sub">什么算「进群」</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="list-item">
+          <div class="check-box" onclick="toggle(this)"></div>
+          <div class="list-text">有人加你微信 ✅</div>
+        </div>
+        <div class="list-item">
+          <div class="check-box" onclick="toggle(this)"></div>
+          <div class="list-text">有人进你建的群 ✅</div>
+        </div>
+        <div class="list-item">
+          <div class="check-box" onclick="toggle(this)"></div>
+          <div class="list-text">有人填了报名表单 ✅</div>
+        </div>
+        <div class="div">每天晚上更新数字到群里</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>本周进度</span><span id="prog-num">0 / 70人</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="range" min="0" max="70" value="0" style="flex:1" oninput="updateProg(this.value)">
+          <span style="font-size:12px;color:var(--muted);white-space:nowrap">拖动更新</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">📡</div>
+        <div class="card-meta">
+          <div class="card-title">每周至少3个渠道投放</div>
+          <div class="card-sub">不能只靠一个渠道，单一渠道废掉整周就废了</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>渠道</th><th>第1周</th><th>第2周</th><th>第3周</th></tr>
+          <tr><td>发传单</td><td class="ok">✅ 主力</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+          <tr><td>兼职群</td><td class="ok">✅ 主力</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+          <tr><td>熟人直联</td><td class="ok">✅ 主力</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+          <tr><td>同学推荐</td><td class="no">—</td><td class="ok">✅ 加入</td><td class="ok">✅</td></tr>
+          <tr><td>社团合作</td><td class="no">—</td><td class="ok">✅ 加入</td><td class="ok">✅</td></tr>
+          <tr><td>抖音/小红书</td><td class="no">—</td><td class="no">—</td><td class="ok">✅ 加入</td></tr>
+          <tr><td>黑板报</td><td class="ok">✅ 随时</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico green">🗓️</div>
+        <div class="card-meta">
+          <div class="card-title">传单硬任务</div>
+          <div class="card-sub">半个月内所有学校第一轮跑完</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="alert info">
+          <div class="alert-icon">📌</div>
+          <div class="alert-text">今晚把自己负责的学校列出来，算好每天去几所，<strong>排进日历</strong>，不是「有空再去」。</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge ink">1</div>
+          <div class="list-text">写下你负责的所有学校</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge ink">2</div>
+          <div class="list-text">÷ 15天 = 每天要去几所</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge ink">3</div>
+          <div class="list-text">把每天去哪所学校写进手机日历</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 1: 每日清单 ══════ -->
+<div class="section" id="s1">
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Daily Checklist</div>
+    <div class="sec-title">每天对照这张清单</div>
+    <div class="sec-desc">完成就打勾，今天算赢的标准只有三个数字</div>
+  </div>
+  <div class="cards">
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-n">3</div>
+        <div class="metric-u">条</div>
+        <div class="metric-l">今日发出消息</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n">1</div>
+        <div class="metric-u">个</div>
+        <div class="metric-l">有回复就赢了</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n">1</div>
+        <div class="metric-u">个</div>
+        <div class="metric-l">有意向今天最大赢</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">🌅</div>
+        <div class="card-meta">
+          <div class="card-title">上午任务</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="checklist" id="morning-list">
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">写下今天要联系的<strong>3个人的名字</strong>（先写名字再找联系方式，不是找到再联系）</div>
+          </li>
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">把3条消息<strong>一字一字打出来</strong>，带对方名字，不要复制粘贴同一条</div>
+          </li>
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text"><strong>发出去</strong>，截图存好，发到群里</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">☀️</div>
+        <div class="card-meta">
+          <div class="card-title">下午任务</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">去目标学校发传单，<strong>至少1小时</strong></div>
+          </li>
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">发传单同时<strong>盯着手机</strong>，有人进来立刻回</div>
+          </li>
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">跟进昨天联系但没回复的人，<strong>只跟进一次</strong></div>
+          </li>
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">有人来咨询 → 讲三句话 → <strong>约进说明会</strong>，截图给负责人</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">🌙</div>
+        <div class="card-meta">
+          <div class="card-title">晚上任务</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">把今天结果填进表格：联系了几个、回复了几个、有意向几个</div>
+          </li>
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">更新今日进群人数到群里</div>
+          </li>
+          <li onclick="toggleItem(this)">
+            <div class="check-box"></div>
+            <div class="check-text list-text">找出明天要联系的3个人，<strong>写下名字</strong></div>
+          </li>
+        </ul>
+        <div class="alert success" style="margin-top:12px">
+          <div class="alert-icon">✅</div>
+          <div class="alert-text"><strong>今天算赢：</strong>发出3条消息，有1个人回复，有1个人表示有兴趣。不看最终有没有签约，只看这三件事。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 2: 渠道攻略 ══════ -->
+<div class="section" id="s2">
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Channel Playbook</div>
+    <div class="sec-title">渠道攻略</div>
+    <div class="sec-desc">本周重点两个，第二三周依次加入</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">📄</div>
+        <div class="card-meta">
+          <div class="card-title">发传单</div>
+          <div class="card-sub"><span class="tag t-gold">第1周主力</span><span class="tag t-teal">全程保持</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="div">去哪里发（按优先顺序）</div>
+        <div class="list-item">
+          <div class="n-badge gold">1</div>
+          <div class="list-text"><strong>食堂排队的队伍</strong> — 人是停着的，有时间看</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">2</div>
+          <div class="list-text"><strong>宿舍楼下</strong> 17:00-19:00 下课回来的人流</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">3</div>
+          <div class="list-text"><strong>图书馆门口</strong> 等开门的人群</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge teal">4</div>
+          <div class="list-text">校门口（量大但转化最差，备用）</div>
+        </div>
+        <div class="div">发传单时必须说这句话</div>
+        <div class="script">
+          <span class="script-label">开口话术</span>
+          「同学，暑假有没有想做兼职的？」
+        </div>
+        <div class="alert warn">
+          <div class="alert-icon">⚡</div>
+          <div class="alert-text">说了这句话，转化率是不说的<strong>3倍</strong>。只是递传单不开口，基本等于白发。</div>
+        </div>
+        <div class="div">传单内容只放四样东西</div>
+        <ul class="checklist">
+          <li><div class="check-box checked"></div><div class="check-text list-text">一句话说清楚：暑假教育兼职，底薪+课时费+提成，可写简历</div></li>
+          <li><div class="check-box checked"></div><div class="check-text list-text">时间：7月15日 - 8月中旬</div></li>
+          <li><div class="check-box checked"></div><div class="check-text list-text">一个报名二维码</div></li>
+          <li><div class="check-box checked"></div><div class="check-text list-text">对象：本科在读 / 专升本</div></li>
+        </ul>
+        <div class="alert danger" style="margin-top:12px">
+          <div class="alert-icon">🚨</div>
+          <div class="alert-text"><strong>最重要：</strong>发传单的人必须同时盯着微信。有人扫码进来，30分钟内没回，这个人就冷掉了。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">💬</div>
+        <div class="card-meta">
+          <div class="card-title">付费兼职群</div>
+          <div class="card-sub"><span class="tag t-gold">第1周主力</span><span class="tag t-teal">全程保持</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="div">怎么找群</div>
+        <div class="list-item">
+          <div class="n-badge gold">1</div>
+          <div class="list-text">闲鱼 / 淘宝搜「XX大学兼职群」「XX城市大学生兼职群」</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">2</div>
+          <div class="list-text">先买1-2个群测试，有转化再扩，<strong>不要一开始就买很多</strong></div>
+        </div>
+        <div class="div">发什么内容（不是广告，是这种）</div>
+        <div class="script">
+          <span class="script-label">群发话术</span>
+          「我自己在参加一个暑期教育项目，现在找几个一起做的同学。不是那种纯发传单的，有真实教学内容可以写简历，有底薪+课时费，时间是放假到8月中旬。想了解的私我，人不多，聊完再决定要不要做。」
+        </div>
+        <div class="alert info">
+          <div class="alert-icon">💡</div>
+          <div class="alert-text">和广告的区别：有人、有具体内容、不强迫、有行动指令。<strong>真实感是关键。</strong></div>
+        </div>
+        <div class="alert danger">
+          <div class="alert-icon">🚨</div>
+          <div class="alert-text">有人私信，<strong>立刻回</strong>。超过1小时没回，对方基本已经问别人了。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">👋</div>
+        <div class="card-meta">
+          <div class="card-title">熟人直接联系</div>
+          <div class="card-sub"><span class="tag t-gold">第1周主力</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="list-item">
+          <div class="n-badge gold">1</div>
+          <div class="list-text">打开微信通讯录，筛选在读大学生里<strong>比较活跃</strong>的（学生会、社团干部、班级群活跃）</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">2</div>
+          <div class="list-text">一对一私信，<strong>带对方名字和具体理由</strong>，不是群发同一条</div>
+        </div>
+        <div class="script">
+          <span class="script-label">私信话术</span>
+          「XX，暑假有计划吗？有个项目觉得适合你——智在未来暑期实践，放假开始到8月中旬，教学+推广，有底薪课时费提成，还能积累教学经历写简历。你有兴趣的话我把详情发给你？」
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">🔄</div>
+        <div class="card-meta">
+          <div class="card-title">同学推荐裂变</div>
+          <div class="card-sub"><span class="tag t-teal">第2周加入</span> 成本最低</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="alert success">
+          <div class="alert-icon">🌟</div>
+          <div class="alert-text">每签约一个Campus Leader，立刻问这句话——<strong>90%的人忘记问这句话。</strong></div>
+        </div>
+        <div class="script">
+          <span class="script-label">必问话术</span>
+          「你身边有没有和你一样靠谱的朋友，也想一起参加的？」
+        </div>
+        <div class="list-text" style="font-size:13px;color:var(--muted);margin-top:8px">就这一句话，他介绍来的人，你来跟进。不需要他做更多。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">🏫</div>
+        <div class="card-meta">
+          <div class="card-title">社团 / 辅导员合作</div>
+          <div class="card-sub"><span class="tag t-teal">第2周加入</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="div">找辅导员</div>
+        <div class="script">
+          <span class="script-label">开口话术</span>
+          「老师，我们有个暑期实践项目，可以给学生提供真实的教学经历，能不能帮我们在班级群里转发一下？」
+        </div>
+        <div class="div">找创业类社团负责人</div>
+        <div class="script">
+          <span class="script-label">开口话术</span>
+          「我们有个暑期项目，对你们社团的同学应该挺有价值的，能不能在你们群里帮转发一条消息？」
+        </div>
+        <div class="alert info">
+          <div class="alert-icon">💡</div>
+          <div class="alert-text">一个社团负责人转发一次，可能触达几百人。不需要他们做更多。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">📱</div>
+        <div class="card-meta">
+          <div class="card-title">抖音 / 小红书</div>
+          <div class="card-sub"><span class="tag t-gray">第3周加入</span> 前两周先做扎实</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="alert warn">
+          <div class="alert-icon">⏰</div>
+          <div class="alert-text">前两周先把传单和兼职群做扎实。没有真实经历，内容没东西说，做了也没效果。</div>
+        </div>
+        <div class="div">第3周开始发什么</div>
+        <div class="script">
+          <span class="script-label">内容方向</span>
+          不是广告，是真实记录。「我在做一个暑期教育项目，今天第一周总结，招到了X个人，踩了这些坑……」
+        </div>
+        <div class="list-item">
+          <div class="n-badge ink">标签</div>
+          <div class="list-text">暑期兼职 · 大学生副业 · 教育实习 · 暑假挣钱</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge ink">频率</div>
+          <div class="list-text">每人每天1条，不需要剪辑，拍完直接发，<strong>真实就行</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 3: 话术手册 ══════ -->
+<div class="section" id="s3">
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Scripts Handbook</div>
+    <div class="sec-title">话术手册</div>
+    <div class="sec-desc">背住这三句话，其他交给负责人来转化</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">🎯</div>
+        <div class="card-meta">
+          <div class="card-title">前端接待：只讲三句话</div>
+          <div class="card-sub">讲多了反而讲跑，说服是负责人的事</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="flow">
+          <div class="flow-item">
+            <div class="flow-left">
+              <div class="flow-dot" style="background:var(--gold);color:var(--ink)">1</div>
+              <div class="flow-line"></div>
+            </div>
+            <div class="flow-content">
+              <div class="flow-title">说清楚是什么</div>
+              <div class="script" style="margin-top:6px">「暑期教育实践项目，教学加推广，放假开始做到8月中旬。」</div>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-left">
+              <div class="flow-dot" style="background:var(--teal)">2</div>
+              <div class="flow-line"></div>
+            </div>
+            <div class="flow-content">
+              <div class="flow-title">说清楚给什么</div>
+              <div class="script" style="margin-top:6px">「有底薪、课时费、提成，还有可以写进简历的真实教学经历。」</div>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-left">
+              <div class="flow-dot" style="background:var(--ink)">3</div>
+            </div>
+            <div class="flow-content">
+              <div class="flow-title">停在这里，约进说明会</div>
+              <div class="script" style="margin-top:6px">「具体的薪酬、怎么上岗、做什么，我们有个专门的说明会，十分钟就全清楚了，我帮你约一个时间进去听。」</div>
+            </div>
+          </div>
+        </div>
+        <div class="alert danger">
+          <div class="alert-icon">🚫</div>
+          <div class="alert-text"><strong>这三句话之后不要再讲了。</strong>具体金额、工作细节，全部留给说明会。你的任务是筛选和预热，不是说服。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">📅</div>
+        <div class="card-meta">
+          <div class="card-title">约进说明会</div>
+          <div class="card-sub">给两个选项，不给开放式问题</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="alert warn">
+          <div class="alert-icon">❌</div>
+          <div class="alert-text">不要问「你什么时候有空」——对方会说「我想想」，然后就没有然后了。</div>
+        </div>
+        <div class="script">
+          <span class="script-label">约会时间话术</span>
+          「我们今天下午3点和晚上8点各有一场，你哪个方便？」
+        </div>
+        <div class="script">
+          <span class="script-label">对方说都不方便</span>
+          「没关系，我记下你，我们单独约，我去跟负责人说一下。」
+        </div>
+        <div class="div">约好后必须发这两条</div>
+        <div class="script">
+          <span class="script-label">约好后立刻发</span>
+          「XX，[时间]的说明会我帮你留了位置，到时候我发你进入链接，注意看消息。」
+        </div>
+        <div class="script">
+          <span class="script-label">进会前15分钟发</span>
+          「XX，快到了，链接在这里，点进来就行。」
+        </div>
+        <div class="alert success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-text">两次提醒必须发，不发的到场率会掉<strong>一半</strong>。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">👆</div>
+        <div class="card-meta">
+          <div class="card-title">什么样的人值得约</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="alert success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-text">只要对方问过这三个问题之一，就值得约进来：<br>「能赚多少」「具体做什么」「什么时候开始」</div>
+        </div>
+        <div class="alert warn">
+          <div class="alert-icon">💡</div>
+          <div class="alert-text">没有任何反应的不用强约，把时间花在有反应的人身上。</div>
+        </div>
+        <div class="div">有人咨询后</div>
+        <div class="script">
+          <span class="script-label">第一时间</span>
+          截图发到群里，等负责人告诉你下一步怎么接。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">🔁</div>
+        <div class="card-meta">
+          <div class="card-title">48小时追踪话术</div>
+          <div class="card-sub">发出消息无回复时用，只追一次</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="script">
+          <span class="script-label">追踪话术</span>
+          「之前发的暑期项目有没有看到？名额快满了，今天截止前报名还能保留位置。你要是有兴趣我直接帮你报上去，填这个表就行 → [链接]」
+        </div>
+        <div class="alert danger">
+          <div class="alert-icon">🚫</div>
+          <div class="alert-text">跟进一次就够，对方没回就不要再发第二次。强迫式催促只会让人拉黑你。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 4: 周计划表 ══════ -->
+<div class="section" id="s4">
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Weekly Plan Template</div>
+    <div class="sec-title">周计划模板</div>
+    <div class="sec-desc">每周日晚上10点前填完发到群里</div>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-body" style="padding-top:16px">
+        <div class="field-wrap">
+          <div class="field-label">姓名</div>
+          <input class="field-input" type="text" placeholder="你的名字">
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">计划周次</div>
+          <input class="field-input" type="text" placeholder="第__周（__月__日 - __月__日）">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">🔍</div>
+        <div class="card-meta">
+          <div class="card-title">上周复盘（三句话）</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-wrap">
+          <div class="field-label">完成了什么</div>
+          <textarea class="field-input" rows="2" placeholder="写具体，不要写「还行」"></textarea>
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">没完成什么</div>
+          <textarea class="field-input" rows="2" placeholder="没完成就写没完成，不用掩盖"></textarea>
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">原因是什么</div>
+          <textarea class="field-input" rows="2" placeholder="找到真实原因，下周才能改"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">🎯</div>
+        <div class="card-meta">
+          <div class="card-title">本周目标数字</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-wrap">
+          <div class="field-label">计划签约 Campus Leader（代理）数量</div>
+          <input class="field-input" type="text" placeholder="__个（建议接触数是目标的3倍）">
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">计划接触 Campus Leader 数量</div>
+          <input class="field-input" type="text" placeholder="__个">
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">计划招募兼职老师数量</div>
+          <input class="field-input" type="text" placeholder="__个">
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">本周进群目标人数</div>
+          <input class="field-input" type="text" placeholder="__人（底线70人）">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">🏫</div>
+        <div class="card-meta">
+          <div class="card-title">本周覆盖学校</div>
+          <div class="card-sub">有几所填几所</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="school-list">
+          <div class="school-item" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--warm)">
+            <div class="field-wrap">
+              <div class="field-label">学校名称</div>
+              <input class="field-input" type="text" placeholder="XX大学">
+            </div>
+            <div class="field-wrap">
+              <div class="field-label">计划动作</div>
+              <input class="field-input" type="text" placeholder="发传单 / 联系代理 / 进兼职群 / 其他">
+            </div>
+            <div class="field-wrap">
+              <div class="field-label">目标Campus Leader人选</div>
+              <input class="field-input" type="text" placeholder="有名字填名字，没有填「待定」">
+            </div>
+            <div class="field-wrap">
+              <div class="field-label">计划联系时间</div>
+              <input class="field-input" type="text" placeholder="__月__日">
+            </div>
+          </div>
+        </div>
+        <button onclick="addSchool()" style="width:100%;padding:10px;background:var(--gold-pale);border:1px dashed var(--gold);border-radius:8px;font-size:13px;color:var(--gold);font-weight:700;cursor:pointer;font-family:inherit;">
+          + 添加一所学校
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico teal">📡</div>
+        <div class="card-meta">
+          <div class="card-title">渠道计划</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-wrap">
+          <div class="field-label">发传单 — 计划去几所学校</div>
+          <input class="field-input" type="text" placeholder="__所，分别是：">
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">兼职群 — 计划进几个群</div>
+          <input class="field-input" type="text" placeholder="__个，付费/免费：">
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">同学推荐 — 打算问哪些已签约的CL要推荐</div>
+          <textarea class="field-input" rows="2" placeholder="写名字"></textarea>
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">其他渠道（选填）</div>
+          <textarea class="field-input" rows="2" placeholder="社团合作 / 抖音 / 小红书 / 其他"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-ico gold">❓</div>
+        <div class="card-meta">
+          <div class="card-title">本周最想解决的一个问题</div>
+          <div class="card-sub">写你最卡的地方，一句话，负责人当天回你</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <textarea class="field-input" rows="3" placeholder="写你觉得最难的一件事"></textarea>
+        <button onclick="copyPlan()" style="margin-top:12px;width:100%;padding:12px;background:var(--ink);border:none;border-radius:8px;font-size:14px;color:var(--gold-l);font-weight:700;cursor:pointer;font-family:inherit;">
+          📋 复制周计划发到群里
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 5: 红线禁区 ══════ -->
+<div class="section" id="s5">
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Red Lines</div>
+    <div class="sec-title">绝对红线</div>
+    <div class="sec-desc">这六件事不能做，做了就是大问题</div>
+  </div>
+  <div class="cards">
+
+    <div class="redline">
+      <div class="redline-icon">🚫</div>
+      <div class="redline-text"><strong>向Campus Leader或兼职收取任何费用 / 押金</strong><br>有人要求出钱，立刻告诉负责人。</div>
+    </div>
+    <div class="redline">
+      <div class="redline-icon">🚫</div>
+      <div class="redline-text"><strong>在未确认薪酬数字前，向候选人承诺具体金额</strong><br>说「让我帮你核实」，不要随口报价。</div>
+    </div>
+    <div class="redline">
+      <div class="redline-icon">🚫</div>
+      <div class="redline-text"><strong>签约CL后超过24小时不发工具包</strong><br>签完立刻发，当天没发第二天就凉了。</div>
+    </div>
+    <div class="redline">
+      <div class="redline-icon">🚫</div>
+      <div class="redline-text"><strong>Day 10 签约数不足但不上报，等到 Day 14</strong><br>预警线是Day 10，不是Day 14，提前发现提前处理。</div>
+    </div>
+    <div class="redline">
+      <div class="redline-icon">🚫</div>
+      <div class="redline-text"><strong>私下绕开周老师单独处理报名数据</strong><br>所有数据统一走周老师，不要自己单独管。</div>
+    </div>
+    <div class="redline">
+      <div class="redline-icon">🚫</div>
+      <div class="redline-text"><strong>对候选人夸大收入或工作难度</strong><br>讲真实的，夸大了入职就流失，你的数字也白做。</div>
+    </div>
+
+    <div class="card" style="margin-top:4px">
+      <div class="card-top">
+        <div class="card-ico green">✅</div>
+        <div class="card-meta">
+          <div class="card-title">遇到问题怎么办</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="list-item">
+          <div class="n-badge gold">1</div>
+          <div class="list-text">不确定的事，<strong>先问再做</strong>，不要自己判断</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">2</div>
+          <div class="list-text">有人来咨询，第一时间<strong>截图发群里</strong>，等指令</div>
+        </div>
+        <div class="list-item">
+          <div class="n-badge gold">3</div>
+          <div class="list-text">签约数低于预期，<strong>当天上报</strong>，不要等到周末</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+  <div class="cta-text">
+    <strong>今天算赢：发出3条消息</strong>
+    有1个人回复就是今天有进展
+  </div>
+  <button class="cta-btn" onclick="go(1)">今日清单 →</button>
+</div>
+
+<script>
+function go(i) {
+  document.querySelectorAll('.section').forEach((s,j) => s.classList.toggle('active', i===j));
+  document.querySelectorAll('.nav-pill').forEach((p,j) => p.classList.toggle('active', i===j));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function toggleItem(li) {
+  const box = li.querySelector('.check-box');
+  box.classList.toggle('checked');
+  li.classList.toggle('done');
+}
+
+function toggle(box) {
+  box.classList.toggle('checked');
+}
+
+function updateProg(val) {
+  const pct = Math.round(val / 70 * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-num').textContent = val + ' / 70人';
+}
+
+function addSchool() {
+  const list = document.getElementById('school-list');
+  const div = document.createElement('div');
+  div.className = 'school-item';
+  div.style.cssText = 'margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--warm)';
+  div.innerHTML = `
+    <div class="field-wrap"><div class="field-label">学校名称</div><input class="field-input" type="text" placeholder="XX大学"></div>
+    <div class="field-wrap"><div class="field-label">计划动作</div><input class="field-input" type="text" placeholder="发传单 / 联系代理 / 进兼职群 / 其他"></div>
+    <div class="field-wrap"><div class="field-label">目标Campus Leader人选</div><input class="field-input" type="text" placeholder="有名字填名字，没有填「待定」"></div>
+    <div class="field-wrap"><div class="field-label">计划联系时间</div><input class="field-input" type="text" placeholder="__月__日"></div>
+  `;
+  list.appendChild(div);
+}
+
+function copyPlan() {
+  const inputs = document.querySelectorAll('#s4 .field-input');
+  let text = '【智在未来 · 本周计划】\n\n';
+  const labels = document.querySelectorAll('#s4 .field-label');
+  inputs.forEach((inp, i) => {
+    const label = labels[i] ? labels[i].textContent : '';
+    const val = inp.value || '（未填）';
+    text += label + '：' + val + '\n';
+  });
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = '✓ 已复制，去群里粘贴吧';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = '📋 复制周计划发到群里';
+      btn.style.background = 'var(--ink)';
+    }, 2500);
+  });
+}
+</script>
+</body>
+</html>
